@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Copy } from 'lucide-react'
-import { fadeIn, slideUp, staggerContainer } from '../utils/motionVariants'
+import { fadeIn, slideUp, staggerContainer, underlineDraw } from '../utils/motionVariants'
 import { profile } from '../Data/portfolioData'
 import SolarSystemSocial from './SolarSystemSocial'
 
@@ -92,9 +92,10 @@ const Contact = ({ addToast }) => {
         className="container-custom"
       >
         <motion.div variants={fadeIn} className="text-center mb-8 md:mb-10">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl text-gray-900 dark:text-white mb-4 tracking-tight">
+          <h2 className="font-heading font-bold text-3xl md:text-4xl text-gray-900 dark:text-white tracking-tight">
             Get In Touch
           </h2>
+          <motion.span variants={underlineDraw} aria-hidden="true" className="block h-1 w-16 mx-auto mt-3 mb-4 rounded-full origin-center bg-gray-900 dark:bg-white" />
           <p className="font-body text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             Have a role, project, or collaboration in mind? I'd love to hear from you.
           </p>

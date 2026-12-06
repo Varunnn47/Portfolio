@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { fadeIn, staggerContainer } from '../utils/motionVariants'
+import { fadeIn, staggerContainer, underlineDraw } from '../utils/motionVariants'
 import { Github, RefreshCw } from 'lucide-react'
 
 const GITHUB_USERNAME = 'Varunnn47'
@@ -120,9 +120,10 @@ const GitHubContributions = () => {
       >
         {/* Heading */}
         <motion.div variants={fadeIn} className="text-center mb-8 md:mb-10 px-4">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl text-gray-900 dark:text-white mb-4 tracking-tight">
+          <h2 className="font-heading font-bold text-3xl md:text-4xl text-gray-900 dark:text-white tracking-tight">
             GitHub Contributions
           </h2>
+          <motion.span variants={underlineDraw} aria-hidden="true" className="block h-1 w-16 mx-auto mt-3 mb-4 rounded-full origin-center bg-gray-900 dark:bg-white" />
           <p className="text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-light">
             My public GitHub activity, by year.
           </p>

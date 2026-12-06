@@ -73,7 +73,7 @@ const Navbar = () => {
               onClick={(e) => handleClick(e, link.href)}
               className={`${itemClass} ${
                 isActive
-                  ? 'text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-800'
+                  ? 'text-gray-900 dark:text-white'
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800'
               }`}
               whileHover={{ scale: 1.1 }}
@@ -81,7 +81,14 @@ const Navbar = () => {
               aria-label={link.label}
               aria-current={isActive ? 'true' : undefined}
             >
-              <IconComponent size={18} />
+              {isActive && (
+                <motion.span
+                  layoutId="nav-pill"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-gray-100 dark:bg-gray-800"
+                />
+              )}
+              <IconComponent size={18} className="relative" />
               <HoverLabel>{link.label}</HoverLabel>
             </motion.a>
           )

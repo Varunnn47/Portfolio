@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion'
+import TiltCard from './TiltCard'
+import SectionHeading from './SectionHeading'
 import { ExternalLink, Github } from 'lucide-react'
 import { fadeIn, scaleUp, staggerContainer } from '../utils/motionVariants'
 import { projects } from '../Data/portfolioData'
@@ -13,25 +15,20 @@ const Projects = () => {
         viewport={{ once: true, amount: 0.2 }}
         className="container-custom"
       >
-        <motion.div variants={fadeIn} className="text-center mb-16">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl text-gray-900 dark:text-white mb-4 tracking-tight">
-            Featured <span className="text-black dark:text-white">Projects</span>
-          </h2>
-          <p className="font-body text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
-            A selection of my recent AI and full-stack work.
-          </p>
-        </motion.div>
+        <SectionHeading subtitle="A selection of my recent AI and full-stack work." className="mb-12 md:mb-16">
+          Featured Projects
+        </SectionHeading>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, i) => (
-            <motion.div
+            <TiltCard
               key={project.id}
               variants={scaleUp}
               custom={i}
-              className="relative bg-white dark:bg-dark-custom border border-gray-200 dark:border-gray-700 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 group"
-              whileHover={{ 
-                scale: 1.05, 
-                y: -10,
+              className="bg-white dark:bg-dark-custom border border-gray-200 dark:border-gray-700 rounded-2xl p-6"
+              whileHover={{
+                scale: 1.03,
+                y: -8,
                 boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)"
               }}
               whileTap={{ scale: 0.98 }}
@@ -80,7 +77,7 @@ const Projects = () => {
                   Live Demo
                 </a>
               )}
-            </motion.div>
+            </TiltCard>
           ))}
         </div>
         

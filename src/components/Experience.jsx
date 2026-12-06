@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
+import TiltCard from './TiltCard'
+import SectionHeading from './SectionHeading'
 import { MapPin, Code2 } from 'lucide-react'
-import { fadeIn, slideUp, staggerContainer } from '../utils/motionVariants'
+import { popIn, slideInLeft, slideInRight, staggerContainer } from '../utils/motionVariants'
 import { experience } from '../Data/portfolioData'
 
 import logoMasika from '../assets/logos/logo-masika.jpg'
@@ -23,21 +25,20 @@ const Experience = () => {
         viewport={{ once: true, amount: 0.1 }}
         className="container-custom"
       >
-        {/* Heading */}
-        <motion.div variants={fadeIn} className="text-center mb-8 md:mb-10 px-4">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl text-gray-900 dark:text-white mb-4 tracking-tight">
-            Work Experience
-          </h2>
-          <p className="text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-light">
-            Where I've worked and what I've built there.
-          </p>
-        </motion.div>
+        <SectionHeading subtitle="Where I've worked and what I've built there.">Work Experience</SectionHeading>
 
         {/* Timeline */}
         <div className="relative max-w-5xl mx-auto px-4">
 
           {/* Center vertical line — only on md+ */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gray-200 dark:bg-gray-700 -translate-x-1/2" />
+          <motion.div
+            aria-hidden="true"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+            className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px origin-top bg-gray-200 dark:bg-gray-700 -translate-x-1/2"
+          />
 
           <div className="flex flex-col gap-5 md:gap-6">
             {experience.map((entry, i) => {
@@ -46,33 +47,45 @@ const Experience = () => {
                 <div key={entry.id} className="relative flex flex-col md:flex-row md:items-start gap-6 md:gap-0">
 
                   {/* Timeline dot — centered on md+ */}
-                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-6 w-3.5 h-3.5 rounded-full bg-gray-900 dark:bg-white border-4 border-white dark:border-dark-custom z-10" />
+                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-6 z-10">
+                    <motion.span
+                      variants={popIn}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.5 }}
+                      className="w-3.5 h-3.5 rounded-full bg-gray-900 dark:bg-white border-4 border-white dark:border-dark-custom"
+                    />
+                  </div>
 
                   {/* LEFT side — card or spacer */}
                   <div className={`w-full md:w-1/2 md:pr-10 ${isLeft ? '' : 'hidden md:block'}`}>
                     {isLeft && (
-                      <motion.div
-                        variants={slideUp}
-                        custom={i}
+                      <TiltCard
+                        variants={slideInLeft}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
                         whileHover={{ scale: 1.02, y: -4 }}
                         className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-dark-custom p-4 transition-shadow duration-300 hover:shadow-xl"
                       >
                         <ExperienceCard entry={entry} />
-                      </motion.div>
+                      </TiltCard>
                     )}
                   </div>
 
                   {/* RIGHT side — card or spacer */}
                   <div className={`w-full md:w-1/2 md:pl-10 ${isLeft ? 'hidden md:block' : ''}`}>
                     {!isLeft && (
-                      <motion.div
-                        variants={slideUp}
-                        custom={i}
+                      <TiltCard
+                        variants={slideInRight}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
                         whileHover={{ scale: 1.02, y: -4 }}
                         className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-dark-custom p-4 transition-shadow duration-300 hover:shadow-xl"
                       >
                         <ExperienceCard entry={entry} />
-                      </motion.div>
+                      </TiltCard>
                     )}
                   </div>
 
