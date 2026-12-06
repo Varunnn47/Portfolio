@@ -1,6 +1,8 @@
+import { useCallback, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 
 import Toast from './components/Toast'
+import ZipperIntro from './components/ZipperIntro'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
@@ -17,17 +19,20 @@ import { ThemeProvider } from './contexts/ThemeContext'
 
 const App = () => {
   const { toasts, addToast, removeToast } = useToast()
+  const [ready, setReady] = useState(false)
+  const handleOpen = useCallback(() => setReady(true), [])
 
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen bg-white dark:bg-dark-custom transition-colors">
 
+          <ZipperIntro onOpen={handleOpen} />
           <Toast toasts={toasts} removeToast={removeToast} />
 
           <Navbar />
           <main>
-            <Hero />
+            <Hero ready={ready} />
             <About />
             <Experience />
             <Projects />

@@ -18,18 +18,18 @@ export const projects = [
   },
   {
     id: 2,
-    title: 'InterveuX',
-    description: 'AI-powered interview prep platform that generates smart interview questions and role recommendations.',
-    tags: ['React', 'Node.js', 'Azure AI', 'Tailwind CSS', 'Machine Learning'],
-    github: 'https://github.com/Varunnn47/InterveuX',
-    demo: null
+    title: 'LearnQuest',
+    description: 'Gamified self-learning platform with guided roadmaps for web development, UI/UX, and AI/ML. Includes XP, streaks, badges, daily challenges, and Supabase auth. Built with the Future Makers Hub team.',
+    tags: ['React', 'Vite', 'Supabase', 'FastAPI', 'Tailwind CSS'],
+    github: 'https://github.com/Varunnn47/FMH-LearnQuest',
+    demo: 'https://fmh-learnquest.vercel.app'
   },
   {
     id: 3,
-    title: 'Optima-AI',
-    description: 'Dual-LLM chatbot that compares AI responses and selects the most accurate one.',
-    tags: ['React', 'LLMs', 'Tailwind CSS'],
-    github: 'https://github.com/Varunnn47/Optima-AI',
+    title: 'OptiCrop',
+    description: 'Crop recommendation platform that suggests the best crop from soil and weather inputs using an ensemble ML model (F1 0.93). Flask REST API, admin dashboard with model retraining, rate limiting, and Docker deployment.',
+    tags: ['Python', 'Flask', 'Machine Learning', 'Docker', 'Chart.js'],
+    github: 'https://github.com/Varunnn47/OPTICROP',
     demo: null
   },
   {
@@ -42,18 +42,18 @@ export const projects = [
   },
   {
     id: 5,
-    title: 'Employee Salary Prediction',
-    description: 'ML model predicting salaries based on employee data with regression algorithms and visual insights.',
-    tags: ['Python', 'Jupyter Notebook', 'Machine Learning'],
-    github: 'https://github.com/Varunnn47/Employee-Salary-Prediction',
+    title: 'InterveuX',
+    description: 'AI-powered interview prep platform that generates smart interview questions and role recommendations.',
+    tags: ['React', 'Node.js', 'Azure AI', 'Tailwind CSS', 'Machine Learning'],
+    github: 'https://github.com/Varunnn47/InterveuX',
     demo: null
   },
   {
     id: 6,
-    title: 'Expense Tracker',
-    description: 'A simple expense management tool with category sorting, spending insights, and persistent storage.',
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    github: 'https://github.com/Varunnn47/Expense-Tracker',
+    title: 'Optima-AI',
+    description: 'Dual-LLM chatbot that compares AI responses and selects the most accurate one.',
+    tags: ['React', 'LLMs', 'Tailwind CSS'],
+    github: 'https://github.com/Varunnn47/Optima-AI',
     demo: null
   }
 ]

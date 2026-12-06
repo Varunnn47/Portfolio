@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
+import SectionHeading from './SectionHeading'
 import { BadgeCheck, FileText, Github, GraduationCap, Linkedin, Target } from 'lucide-react'
-import { fadeIn, slideUp, staggerContainer } from '../utils/motionVariants'
+import { fadeIn, popIn, slideUp, staggerContainer } from '../utils/motionVariants'
 import { profile, skillGroups } from '../Data/portfolioData'
 
 const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons'
@@ -47,11 +48,7 @@ const About = () => {
         viewport={{ once: true, amount: 0.1 }}
         className="container-custom"
       >
-        <motion.div variants={fadeIn} className="text-center mb-8 md:mb-10 px-4">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl text-gray-900 dark:text-white tracking-tight">
-            About Me
-          </h2>
-        </motion.div>
+        <SectionHeading>About Me</SectionHeading>
 
         <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-6 lg:gap-10 items-start max-w-5xl mx-auto mb-12 md:mb-16 px-4">
           <motion.div variants={slideUp} className="space-y-4 text-base md:text-lg leading-relaxed text-gray-600 dark:text-gray-300">
@@ -102,14 +99,7 @@ const About = () => {
           </motion.ul>
         </div>
 
-        <motion.div variants={fadeIn} className="text-center mb-8 md:mb-10 px-4">
-          <h2 className="font-heading font-bold text-3xl md:text-4xl text-gray-900 dark:text-white mb-4 tracking-tight">
-            Tech Stack
-          </h2>
-          <p className="text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-light">
-            Technologies and tools I work with.
-          </p>
-        </motion.div>
+        <SectionHeading subtitle="Technologies and tools I work with.">Tech Stack</SectionHeading>
 
         <div className="space-y-4 md:space-y-5 px-4">
           {skillGroups.map((group, groupIndex) => (
@@ -117,6 +107,9 @@ const About = () => {
               key={group.title}
               variants={fadeIn}
               custom={groupIndex}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
               className="rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 p-4 md:p-5 bg-white dark:bg-dark-custom border border-gray-100 dark:border-gray-600"
             >
               <h3 className="text-lg md:text-xl font-bold mb-3 md:mb-4 text-center tracking-tight text-gray-900 dark:text-white">
@@ -128,7 +121,7 @@ const About = () => {
                   return (
                     <motion.div
                       key={skill.name}
-                      variants={fadeIn}
+                      variants={popIn}
                       custom={i}
                       className="flex flex-col items-center p-2 md:p-3 rounded-xl transition-all duration-300 group shadow-sm hover:shadow-lg bg-white dark:bg-dark-custom hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-100 dark:border-gray-600"
                       whileHover={{ scale: 1.05, y: -3 }}
