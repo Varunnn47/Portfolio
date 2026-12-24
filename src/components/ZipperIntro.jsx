@@ -173,6 +173,7 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
       onOpen()
       return
     }
+    if (done) return // the shortcuts below must not outlive the intro
     document.body.style.overflow = 'hidden'
     // Gentle bob so people notice the handle can be pulled
     hint.current = animate(slide, [MIN, MIN + 5, MIN], { duration: 1.8, repeat: Infinity, ease: 'easeInOut' })
@@ -194,7 +195,7 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [reduce, onOpen, slide, finish, startAutoOpen])
+  }, [reduce, done, onOpen, slide, finish, startAutoOpen])
 
   const onDown = (e) => {
     if (opening.current) return
