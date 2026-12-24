@@ -13,6 +13,7 @@ import GitHubContributions from './components/GitHubContributions'
 
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import ChatBot from './components/ChatBot'
 
 import { useToast } from './hooks/useToast'
 import { ThemeProvider } from './contexts/ThemeContext'
@@ -25,7 +26,8 @@ const App = () => {
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-white dark:bg-dark-custom transition-colors">
+        {/* Clip cards waiting off-screen to slide in; they would widen the page on phones */}
+        <div className="min-h-screen overflow-x-clip bg-white dark:bg-dark-custom transition-colors">
 
           <ZipperIntro onOpen={handleOpen} />
           <Toast toasts={toasts} removeToast={removeToast} />
@@ -41,6 +43,7 @@ const App = () => {
             <Contact addToast={addToast} />
           </main>
           <Footer />
+          <ChatBot />
         </div>
       </MotionConfig>
     </ThemeProvider>

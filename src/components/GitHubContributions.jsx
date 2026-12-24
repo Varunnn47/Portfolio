@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { fadeIn, staggerContainer, underlineDraw } from '../utils/motionVariants'
 import { Github, RefreshCw } from 'lucide-react'
@@ -83,7 +83,11 @@ const GitHubContributions = () => {
   const [error, setError] = useState(null)
   const [tooltip, setTooltip] = useState(null) // { text, x, y }
 
+  const latestRequest = useRef(0)
+
   const fetchContributions = useCallback(async (year) => {
+    // Ignore a slow response if another year was picked in the meantime
+    const request = ++latestRequest.current
     setLoading(true)
     setError(null)
     try {
@@ -92,12 +96,13 @@ const GitHubContributions = () => {
       )
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const json = await res.json()
-      setData(json)
+      if (request === latestRequest.current) setData(json)
     } catch (err) {
+      if (request !== latestRequest.current) return
       setError('Could not load contribution data. GitHub API may be unavailable.')
       console.error(err)
     } finally {
-      setLoading(false)
+      if (request === latestRequest.current) setLoading(false)
     }
   }, [])
 

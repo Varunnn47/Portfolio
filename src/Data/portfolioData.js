@@ -7,14 +7,29 @@ export const profile = {
   resume: './Varun-Goud-Resume.pdf',
 }
 
+export const education = [
+  {
+    school: 'G. Pullaiah College of Engineering and Technology, Kurnool',
+    degree: 'B.Tech in Artificial Intelligence',
+    years: '2023 – 2027',
+  },
+  {
+    school: 'Sri Chaitanya Junior College, Kurnool',
+    degree: 'Intermediate, Computer Science',
+    years: '2021 – 2023',
+  },
+]
+
+// `details` is extra information for the chatbot; the project cards don't show it.
 export const projects = [
   {
     id: 1,
     title: 'AI Research Paper Summarizer',
     description: 'Full-stack app that extracts insights and generates summaries from research papers using Groq Llama-3.3-70b, with PDF/DOCX upload, Q&A, paper comparison, and JWT auth.',
+    details: 'Extracts summaries, key insights, and citations. Semantic search with Sentence Transformers and FAISS powers a Q&A chat over the paper content.',
     tags: ['FastAPI', 'Python', 'Groq AI', 'MongoDB', 'JavaScript'],
     github: 'https://github.com/Varunnn47/AI-Research-Paper-Summarizer',
-    demo: 'https://iip-frontend.onrender.com/'
+    demo: null
   },
   {
     id: 2,
@@ -44,6 +59,7 @@ export const projects = [
     id: 5,
     title: 'InterveuX',
     description: 'AI-powered interview prep platform that generates smart interview questions and role recommendations.',
+    details: 'Analyzes resumes with Azure AI Foundry, predicts suitable job roles with ML-based classification, and runs personalized mock interviews with a conditional coding round based on the skills it detects.',
     tags: ['React', 'Node.js', 'Azure AI', 'Tailwind CSS', 'Machine Learning'],
     github: 'https://github.com/Varunnn47/InterveuX',
     demo: null
@@ -52,6 +68,7 @@ export const projects = [
     id: 6,
     title: 'Optima-AI',
     description: 'Dual-LLM chatbot that compares AI responses and selects the most accurate one.',
+    details: 'Two AI models answer at the same time and a judge model picks the best response. A goal-driven conversation engine keeps the chat focused on the objective the user sets.',
     tags: ['React', 'LLMs', 'Tailwind CSS'],
     github: 'https://github.com/Varunnn47/Optima-AI',
     demo: null

@@ -71,7 +71,11 @@ const Achievements = () => {
                   onClick={() => setLightbox(entry)}
                   role="button"
                   tabIndex={0}
-                  onKeyDown={e => e.key === 'Enter' && setLightbox(entry)}
+                  onKeyDown={e => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return
+                    e.preventDefault()
+                    setLightbox(entry)
+                  }}
                   aria-label={`Preview ${entry.title}`}
                 >
                   <img

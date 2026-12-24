@@ -18,3 +18,7 @@ npm run dev
 ## Updating content
 
 Projects, experience, certifications, skills, and contact links all live in [`src/Data/portfolioData.js`](src/Data/portfolioData.js). The resume is [`public/Varun-Goud-Resume.pdf`](public/Varun-Goud-Resume.pdf).
+
+## Chatbot
+
+The "Ask about Varun" chat runs entirely in the browser, with no API key or server. It searches a knowledge base built from `portfolioData.js`, so edits there update its answers too. Topic answers and keywords are in [`src/chat/knowledge.js`](src/chat/knowledge.js), and the search is in [`src/chat/answer.js`](src/chat/answer.js).

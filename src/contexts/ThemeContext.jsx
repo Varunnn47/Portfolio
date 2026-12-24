@@ -13,7 +13,8 @@ export const useTheme = () => {
 
 export const ThemeProvider = ({ children }) => {
   const [isDark, setIsDark] = useState(() => {
-    const savedTheme = localStorage.getItem('theme')
+    let savedTheme = null
+    try { savedTheme = localStorage.getItem('theme') } catch { /* storage blocked */ }
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
     return savedTheme ? savedTheme === 'dark' : prefersDark
   })
@@ -22,13 +23,8 @@ export const ThemeProvider = ({ children }) => {
   useEffect(() => {
     const root = document.documentElement
     
-    if (isDark) {
-      root.classList.add('dark')
-      localStorage.setItem('theme', 'dark')
-    } else {
-      root.classList.remove('dark')
-      localStorage.setItem('theme', 'light')
-    }
+    root.classList.toggle('dark', isDark)
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light') } catch { /* storage blocked */ }
   }, [isDark])
 
   const toggleTheme = () => {

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { ChevronDown, ChevronsDown } from 'lucide-react'
 
 const MIN = 10 // handle resting position (% of screen height)
 const GAP = 12 // half-width (% of screen width) of the V opening at the very top
 const OPEN_AT = 55 // release past this and the zip finishes opening by itself
+const AUTO_OPEN_MS = 2500 // opens by itself if nobody touches it
 
 const TICKS = (offset) =>
   `repeating-linear-gradient(to bottom, transparent 0px, transparent ${offset}px, rgba(255,255,255,0.55) ${offset}px, rgba(255,255,255,0.55) ${offset + 2}px, transparent ${offset + 2}px, transparent 6px)`
@@ -31,10 +32,8 @@ const THEMES = {
     gapR: 'left-[calc(50%+22px)] sm:left-[calc(50%+44px)]',
     name: 'text-white',
     sub: 'text-zinc-400',
-    label: 'text-zinc-400',
     hint: 'text-zinc-300',
     corner: 'text-zinc-400 hover:text-zinc-200',
-    counter: 'text-zinc-500',
     handle: (
       <div className="relative flex items-center justify-center w-12 h-12 sm:w-11 sm:h-11 rounded-full bg-white text-zinc-900 shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
         <motion.span aria-hidden="true" className="absolute inset-0 rounded-full border border-white/60" animate={{ scale: [1, 1.7], opacity: [0.6, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }} />
@@ -63,10 +62,8 @@ const THEMES = {
     handleY: '-49px',
     name: 'text-white',
     sub: 'text-zinc-400',
-    label: 'text-zinc-400',
     hint: 'text-zinc-300',
     corner: 'text-zinc-400 hover:text-zinc-200',
-    counter: 'text-zinc-500',
     handle: (
       <svg width="34" height="87" viewBox="0 0 52 132" className="drop-shadow-[0_6px_10px_rgba(0,0,0,0.7)]">
         <defs>
@@ -110,10 +107,8 @@ const THEMES = {
     gapR: 'left-[calc(50%+34px)] sm:left-[calc(50%+58px)]',
     name: 'text-zinc-900',
     sub: 'text-zinc-600',
-    label: 'text-[#ff5a1f] font-semibold',
     hint: 'text-zinc-800 font-medium',
     corner: 'text-zinc-500 hover:text-zinc-900',
-    counter: 'text-zinc-400',
     handle: (
       <div className="relative flex items-center justify-center w-12 h-16 sm:w-11 sm:h-14 rounded-2xl bg-[#ff5a1f] text-white shadow-[0_10px_24px_rgba(0,0,0,0.35)] border-b-4 border-[#c93d0c]">
         <span aria-hidden="true" className="absolute top-2 w-3 h-1.5 rounded-full bg-black/25" />
@@ -143,6 +138,7 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
   const startY = useRef(0)
   const moved = useRef(0)
   const hint = useRef(null)
+  const autoOpen = useRef(null)
 
   const leftClip = useTransform(smooth, s => `polygon(0 0, ${50 - GAP}% 0, 50% ${s}%, 50% 100%, 0 100%)`)
   const rightClip = useTransform(smooth, s => `polygon(${50 + GAP}% 0, 100% 0, 100% 100%, 50% 100%, 50% ${s}%)`)
@@ -151,9 +147,26 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
   const pullTop = useTransform(smooth, s => `${s}%`)
   const leftDrift = useTransform(smooth, [MIN, MIN + 40], [0, -60])
   const rightDrift = useTransform(smooth, [MIN, MIN + 40], [0, 60])
-  const count = useTransform(smooth, v => String(Math.max(0, Math.min(100, Math.round(((v - MIN) / (100 - MIN)) * 100)))).padStart(3, '0'))
   const textOpacity = useTransform(smooth, [MIN + 8, MIN + 34], [1, 0])
   const fade = useTransform(exit, [0, 0.7, 1], [1, 1, 0])
+
+  const finish = useCallback(async () => {
+    if (opening.current) return
+    opening.current = true
+    clearTimeout(autoOpen.current)
+    try { sessionStorage.setItem('zip-intro-seen', '1') } catch { /* private mode */ }
+    hint.current?.stop()
+    await animate(slide, 100, { duration: 0.7, ease: [0.45, 0, 0.2, 1] })
+    onOpen()
+    await animate(exit, 1, { duration: 0.95, ease: [0.76, 0, 0.24, 1] })
+    document.body.style.overflow = ''
+    setDone(true)
+  }, [exit, onOpen, slide])
+
+  const startAutoOpen = useCallback(() => {
+    clearTimeout(autoOpen.current)
+    autoOpen.current = setTimeout(finish, AUTO_OPEN_MS)
+  }, [finish])
 
   useEffect(() => {
     if (reduce) {
@@ -163,27 +176,30 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
     document.body.style.overflow = 'hidden'
     // Gentle bob so people notice the handle can be pulled
     hint.current = animate(slide, [MIN, MIN + 5, MIN], { duration: 1.8, repeat: Infinity, ease: 'easeInOut' })
+    startAutoOpen()
+
+    // Scrolling down opens it too, by wheel or by keyboard
+    const onWheel = (e) => { if (e.deltaY > 0) finish() }
+    const onKey = (e) => {
+      if (!['Enter', ' ', 'ArrowDown', 'PageDown', 'Escape'].includes(e.key)) return
+      e.preventDefault()
+      finish()
+    }
+    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('keydown', onKey)
     return () => {
       hint.current?.stop()
+      clearTimeout(autoOpen.current)
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [reduce, onOpen, slide])
-
-  const finish = async () => {
-    if (opening.current) return
-    opening.current = true
-    try { sessionStorage.setItem('zip-intro-seen', '1') } catch { /* private mode */ }
-    hint.current?.stop()
-    await animate(slide, 100, { duration: 0.7, ease: [0.45, 0, 0.2, 1] })
-    onOpen()
-    await animate(exit, 1, { duration: 0.95, ease: [0.76, 0, 0.24, 1] })
-    document.body.style.overflow = ''
-    setDone(true)
-  }
+  }, [reduce, onOpen, slide, finish, startAutoOpen])
 
   const onDown = (e) => {
     if (opening.current) return
     hint.current?.stop()
+    clearTimeout(autoOpen.current)
     dragging.current = true
     moved.current = 0
     startY.current = e.clientY
@@ -198,10 +214,10 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
     if (!dragging.current) return
     dragging.current = false
     if (moved.current < 6 || slide.get() > OPEN_AT) finish() // a tap or a long pull both open it
-    else animate(slide, MIN, { type: 'spring', stiffness: 160, damping: 18 })
-  }
-  const onKey = (e) => {
-    if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); finish() }
+    else {
+      animate(slide, MIN, { type: 'spring', stiffness: 160, damping: 18 })
+      startAutoOpen()
+    }
   }
 
   if (done || reduce) return null
@@ -213,13 +229,13 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
     animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
     transition: { duration: 1.1, delay, ease: [0.16, 1, 0.3, 1] },
   })
-  const label = 'text-[10px] sm:text-xs uppercase tracking-[0.3em] sm:tracking-[0.35em]'
+  const hintText = 'text-[10px] sm:text-xs uppercase tracking-[0.3em] sm:tracking-[0.35em]'
   const name = 'text-[2.6rem] sm:text-6xl md:text-7xl font-bold tracking-tight leading-none'
 
   return (
     <motion.div
       role="dialog"
-      aria-label="Welcome. Pull the zipper down to open the portfolio."
+      aria-label="Varun Goud's portfolio. Opens by itself, or pull the zipper, scroll or press Enter."
       style={{ opacity: fade }}
       className="fixed inset-0 z-[100] overflow-hidden select-none"
     >
@@ -232,10 +248,9 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
             className={`absolute inset-y-0 ${t.gapL} flex flex-col justify-center items-end text-right pointer-events-none pl-4`}
           >
             <motion.div {...enter(0.25)} className="flex flex-col items-end">
-              <p className={`${label} ${t.label} mb-3`}>Welcome to</p>
               <div aria-hidden="true" className={`${name} ${t.name}`}>Varun</div>
               <p className={`mt-3 text-xs sm:text-base ${t.sub}`}>AI/ML Engineer</p>
-              <p className={`mt-10 sm:mt-14 ${label} ${t.hint}`}>Pull the zip</p>
+              <p className={`mt-10 sm:mt-14 ${hintText} ${t.hint}`}>Pull the zip</p>
             </motion.div>
           </motion.div>
         </motion.div>
@@ -253,11 +268,10 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
             className={`absolute inset-y-0 ${t.gapR} flex flex-col justify-center items-start text-left pointer-events-none pr-4`}
           >
             <motion.div {...enter(0.4)} className="flex flex-col items-start">
-              <p className={`${label} ${t.label} mb-3`}>my portfolio</p>
               <div aria-hidden="true" className={`${name} ${t.name}`}>Goud</div>
               <p className={`mt-3 text-xs sm:text-base ${t.sub}`}>&amp; Full-Stack Developer</p>
-              <p className={`mt-10 sm:mt-14 flex items-center gap-1.5 ${label} ${t.hint}`}>
-                down to open
+              <p className={`mt-10 sm:mt-14 flex items-center gap-1.5 ${hintText} ${t.hint}`}>
+                or scroll
                 <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}>
                   <ChevronDown size={14} />
                 </motion.span>
@@ -280,17 +294,12 @@ const ZipperIntro = ({ onOpen, variant = 'metal' }) => {
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
-          onKeyDown={onKey}
           style={{ touchAction: 'none' }}
           className="p-4 cursor-grab active:cursor-grabbing outline-none rounded-full"
         >
           {t.handle}
         </div>
       </motion.div>
-
-      <motion.span aria-hidden="true" className={`absolute bottom-5 left-5 sm:bottom-6 sm:left-6 z-10 text-xs tabular-nums tracking-[0.3em] ${t.counter}`}>
-        {count}
-      </motion.span>
 
       <button
         onClick={finish}

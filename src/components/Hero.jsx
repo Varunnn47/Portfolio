@@ -73,7 +73,7 @@ const RotatingRole = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -24 }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
-          className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-white"
+          className="whitespace-nowrap text-[4.2vw] leading-8 sm:text-xl sm:leading-8 md:text-2xl font-semibold text-gray-900 dark:text-white"
         >
           {roles[index]}
         </motion.p>
@@ -166,8 +166,7 @@ const Hero = ({ ready = true }) => {
                     <motion.a
                       key={social.label}
                       href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(social.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                       aria-label={social.label}
                       className="p-1 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
                       whileHover={{ scale: 1.15 }}
