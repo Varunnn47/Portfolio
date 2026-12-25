@@ -66,6 +66,7 @@ const projectEntries = projects.map(p => {
     links: [
       link('View on GitHub', p.github),
       ...(p.demo ? [link('Live demo', p.demo)] : []),
+      ...(p.website ? [link('Website', p.website)] : []),
       ...(p.download ? [link('Download for Windows', p.download)] : []),
     ],
   }

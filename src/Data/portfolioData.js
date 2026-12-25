@@ -21,7 +21,7 @@ export const education = [
 ]
 
 // `details` is extra information for the chatbot; the project cards don't show it.
-// Use `demo` for a live site, or `download` for an app people install.
+// Links: `demo` for a live web app, `website` for a product site, `download` for an app people install.
 export const projects = [
   {
     id: 7,
@@ -31,6 +31,7 @@ export const projects = [
     tags: ['Electron', 'Python', 'FFmpeg', 'faster-whisper'],
     github: 'https://github.com/Varunnn47/snipx',
     demo: null,
+    website: 'https://snipx-three.vercel.app/',
     download: 'https://github.com/Varunnn47/snipx/releases/latest'
   },
   {

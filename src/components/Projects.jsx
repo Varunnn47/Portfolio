@@ -1,9 +1,15 @@
 import { motion } from 'framer-motion'
 import TiltCard from './TiltCard'
 import SectionHeading from './SectionHeading'
-import { Download, ExternalLink, Github } from 'lucide-react'
+import { Download, ExternalLink, Github, Globe } from 'lucide-react'
 import { fadeIn, scaleUp, staggerContainer } from '../utils/motionVariants'
 import { projects } from '../Data/portfolioData'
+
+const linkTypes = [
+  { key: 'demo', label: 'Live Demo', icon: ExternalLink },
+  { key: 'website', label: 'Website', icon: Globe },
+  { key: 'download', label: 'Download for Windows', icon: Download },
+]
 
 const Projects = () => {
   return (
@@ -65,31 +71,24 @@ const Projects = () => {
                 ))}
               </div>
 
-              {project.demo && (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} live demo`}
-                  className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-gray-900 dark:text-white hover:underline"
-                >
-                  <ExternalLink size={16} />
-                  Live Demo
-                </a>
-              )}
-
-              {project.download && (
-                <a
-                  href={project.download}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Download ${project.title} for Windows`}
-                  className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-gray-900 dark:text-white hover:underline"
-                >
-                  <Download size={16} />
-                  Download for Windows
-                </a>
-              )}
+              <div className="flex flex-wrap gap-x-5">
+                {linkTypes.filter(link => project[link.key]).map((link) => {
+                  const Icon = link.icon
+                  return (
+                    <a
+                      key={link.key}
+                      href={project[link.key]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title}: ${link.label}`}
+                      className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-gray-900 dark:text-white hover:underline"
+                    >
+                      <Icon size={16} />
+                      {link.label}
+                    </a>
+                  )
+                })}
+              </div>
             </TiltCard>
           ))}
         </div>
