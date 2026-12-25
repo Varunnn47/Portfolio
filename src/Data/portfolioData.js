@@ -21,7 +21,18 @@ export const education = [
 ]
 
 // `details` is extra information for the chatbot; the project cards don't show it.
+// Use `demo` for a live site, or `download` for an app people install.
 export const projects = [
+  {
+    id: 7,
+    title: 'SnipX',
+    description: 'Offline video editor for Windows. Drop in raw clips to get a first edit in one of 45 styles, then refine it on a multi-layer timeline. Captions are generated on the PC with a Telugu speech model, and export goes up to 4K.',
+    details: 'The timeline supports up to 8 layers over the video, 80 transitions, 75 effects, keyframes, masks, text and stickers. It also has colour wheels, curves, LUTs and scopes, and exports H.264, H.265, AV1, VP9, ProRes and DNxHR. It works without internet; captions in languages other than Telugu need one download.',
+    tags: ['Electron', 'Python', 'FFmpeg', 'faster-whisper'],
+    github: 'https://github.com/Varunnn47/snipx',
+    demo: null,
+    download: 'https://github.com/Varunnn47/snipx/releases/latest'
+  },
   {
     id: 1,
     title: 'AI Research Paper Summarizer',

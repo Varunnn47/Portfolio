@@ -26,7 +26,7 @@ export const stem = (word) => {
   return w.length > 3 && w.endsWith('e') ? w.slice(0, -1) : w
 }
 
-const STOP_WORDS = new Set(`a about all also am an and any anything are as ask at be been best briefly but by can could currently data describe detail details did do does doing done
+const STOP_WORDS = new Set(`a about all also am an and any anything are as ask at be been best briefly but by can could currently data describe detail details did do does doing done download
 each ever every explain few find for from full get give goud had has have having he hello help her here hers hey hi him himself his how i if in info information into is it its
 just kind know known knows latest like link links list little lot many may me more most much my name need no not now of ok on one or other our out over please really recent say she should show
 so some something such tell than that the their them themselves then there these they thing things think thinks this those to too top up us use used uses using varun varuns

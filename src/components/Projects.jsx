@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import TiltCard from './TiltCard'
 import SectionHeading from './SectionHeading'
-import { ExternalLink, Github } from 'lucide-react'
+import { Download, ExternalLink, Github } from 'lucide-react'
 import { fadeIn, scaleUp, staggerContainer } from '../utils/motionVariants'
 import { projects } from '../Data/portfolioData'
 
@@ -44,7 +44,7 @@ const Projects = () => {
                   className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  aria-label={`${project.title} source code on GitHub`}
+                  aria-label={`${project.title} on GitHub`}
                 >
                   <Github size={20} />
                 </motion.a>
@@ -75,6 +75,19 @@ const Projects = () => {
                 >
                   <ExternalLink size={16} />
                   Live Demo
+                </a>
+              )}
+
+              {project.download && (
+                <a
+                  href={project.download}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Download ${project.title} for Windows`}
+                  className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-gray-900 dark:text-white hover:underline"
+                >
+                  <Download size={16} />
+                  Download for Windows
                 </a>
               )}
             </TiltCard>

@@ -14,6 +14,7 @@ const list = (items) => items.length < 2 ? items.join('') : `${items.slice(0, -1
 
 // Other ways people type a name. The name itself always works.
 const PROJECT_ALIASES = {
+  SnipX: ['snip x', 'video editor', 'video editing'],
   'AI Research Paper Summarizer': ['research paper summarizer', 'paper summarizer', 'research paper', 'summarizer', 'summariser'],
   LearnQuest: ['learn quest', 'fmh learnquest', 'future makers hub'],
   OptiCrop: ['opti crop', 'crop recommendation', 'crop'],
@@ -62,7 +63,11 @@ const jobText = (j) => [j.description, ...j.achievements].join(' . ')
 const projectEntries = projects.map(p => {
   const shared = {
     bullets: [`Built with ${list(p.tags)}`],
-    links: [link('Code on GitHub', p.github), ...(p.demo ? [link('Live demo', p.demo)] : [])],
+    links: [
+      link('View on GitHub', p.github),
+      ...(p.demo ? [link('Live demo', p.demo)] : []),
+      ...(p.download ? [link('Download for Windows', p.download)] : []),
+    ],
   }
   return {
     id: `project-${p.id}`,
@@ -225,7 +230,7 @@ const topicEntries = [
   },
   {
     id: 'resume',
-    keywords: ['resume', 'cv', 'download', 'pdf'],
+    keywords: ['resume', 'cv', 'pdf'],
     text: "Here is Varun's resume.",
     links: [resumeLink],
   },
